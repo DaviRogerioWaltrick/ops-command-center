@@ -44,6 +44,7 @@ export default async function CommandView({ searchParams }: PageProps<"/">) {
   const people = buildPersonRows(snapshot.people, scoped, snapshot.impactByItemId, now);
   const mode = rankingMode();
   const probabilistic = snapshot.ranking.some((entry) => entry.source === "probabilistic");
+  const aiRanked = snapshot.ranking.some((entry) => entry.source === "ai");
   const meter = getJevMeter();
   const inference = describeInferenceUsage(getInferenceMeter());
   const inScope = snapshot.ranking
@@ -146,7 +147,7 @@ export default async function CommandView({ searchParams }: PageProps<"/">) {
 
       <section>
         <div className="mb-1 flex items-center justify-between gap-3">
-          <h2 className="text-sm font-medium text-ink">{probabilistic ? "Priorities by expected rank" : "AI-ranked priorities"}</h2>
+          <h2 className="text-sm font-medium text-ink">{probabilistic ? "Priorities by expected rank" : aiRanked ? "AI-ranked priorities" : "Ranked priorities"}</h2>
           {!dept && <TopLimitMenu current={limit} options={COMPANY_TOP_OPTIONS.map((value) => ({ value, href: companyTopHref(value) }))} />}
         </div>
         {probabilistic && (

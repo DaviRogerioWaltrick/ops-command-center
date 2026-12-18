@@ -6,6 +6,12 @@ It is not a ClickUp dashboard or a Salesforce dashboard. ClickUp, Salesforce and
 
 Built by [Davi Waltrick](https://github.com/DaviRogerioWaltrick), an operations manager who builds systems. Fork it and make it yours.
 
+![Company-wide view: open and overdue work, people blocked and workload by department](docs/overview.jpg)
+
+![Ranked priorities, each with its reason, owner and who it releases](docs/priorities.jpg)
+
+*Screenshots use the invented demo data with no API key, so the ranking shown comes from the built-in rules.*
+
 ## Status: v1, runs on invented data
 
 Read this before you rely on it.
